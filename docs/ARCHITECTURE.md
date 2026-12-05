@@ -120,3 +120,5 @@ flowchart TB
 - **Layer 3 (`tests/engine.test.ts`, `tests/selectors.test.ts`)**: Pure DOM-free unit tests for `src/engine/grcComplianceEngine.ts` (`computeAuditReadinessScore`, `buildComplianceAttestationPack`, deterministic `sha256Hex`) and extracted UI selectors in `src/engine/grcComplianceSelectors.ts`.
 
 - **Lease-Boundary Lifecycle (`LabLeaseGuard`)**: Synced `src/components/LabLeaseGuard.tsx` with `onLeaseEnded?: () => void` callback invoked on **End Lab** (`handleRelease()`) and lease expiry transitions.
+
+<!-- lab-shell sync: RoleSwitcherBar personalization (Phase 3) -->
