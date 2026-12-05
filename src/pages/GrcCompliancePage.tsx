@@ -38,6 +38,27 @@ export function GrcCompliancePage({ onBack }: GrcCompliancePageProps) {
   const [state, setState] = useState<GrcComplianceState>(() => createInitialGrcState());
   const [busyControl, setBusyControl] = useState<DriftControlId | null>(null);
   const [spans, setSpans] = useState<ObservabilitySpan[]>([]);
+  const [campusUserName, setCampusUserName] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/campus/me', { credentials: 'include', cache: 'no-store' })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as { authenticated?: boolean; name?: string | null };
+      })
+      .then((data) => {
+        if (!cancelled && data?.authenticated && typeof data.name === 'string' && data.name.trim()) {
+          setCampusUserName(data.name.trim());
+        }
+      })
+      .catch(() => {
+        // Fail gracefully to null when running locally or unauthenticated
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const tourLaunchedRef = useRef<boolean>(false);
 
@@ -157,6 +178,7 @@ export function GrcCompliancePage({ onBack }: GrcCompliancePageProps) {
         roleLabel: 'GRC Auditor',
         appLabel: 'Compliance Control & Evidence Matrix',
         avatarInitials: 'CD',
+        isAssignedSecurityRole: true,
         badge: auditorBadge
       }
     ];
@@ -486,6 +508,7 @@ export function GrcCompliancePage({ onBack }: GrcCompliancePageProps) {
               activeSeatId={activeSeat}
               onSelectSeat={setActiveSeat}
               variant="dropdown"
+              currentUserName={campusUserName}
               ariaLabel="Switch workspace persona"
             />
 
