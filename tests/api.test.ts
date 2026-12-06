@@ -1,8 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequestPost as posturePost } from '../functions/api/grc-compliance/posture';
-import { onRequestPost as verifyPost } from '../functions/api/grc-compliance/verify';
-import { MemoryKvAdapter } from '../server/kvAdapter';
+import { onRequestPost as posturePost } from '../server/routes/posture';
+import { onRequestPost as verifyPost } from '../server/routes/verify';
+import { MemoryKvAdapter } from '@c2pig/lab-runtime';
 
 function makeEnv() {
   return {
