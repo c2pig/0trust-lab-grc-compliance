@@ -4,7 +4,7 @@ import {
   GrcComplianceState,
   POSTURE_CHECK_CATALOG
 } from '../contracts/grcComplianceContract';
-import { ObservabilitySpan } from '../types';
+import type { ObservabilitySpan } from '@c2pig/lab-shell';
 
 export function createGrcSessionId(): string {
   const bytes = new Uint8Array(6);

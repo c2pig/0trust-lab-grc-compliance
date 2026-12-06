@@ -1,11 +1,14 @@
-import type { Hono } from 'hono';
+import {
+  createBaseLabApp,
+  verifyRouterSecret,
+  type BaseCloudRunEnv,
+  type StateStore
+} from '@c2pig/lab-runtime';
 import {
   onRequestPost as posturePost,
   type GrcEnv
-} from '../functions/api/grc-compliance/posture';
-import { onRequestPost as verifyPost } from '../functions/api/grc-compliance/verify';
-import type { KVNamespace } from './kvAdapter';
-import { createBaseLabApp, verifyRouterSecret, type BaseCloudRunEnv } from './runtime';
+} from './routes/posture';
+import { onRequestPost as verifyPost } from './routes/verify';
 
 export { verifyRouterSecret };
 
@@ -13,8 +16,8 @@ export interface CloudRunEnv extends GrcEnv, BaseCloudRunEnv {}
 
 export function createCloudRunApp(options?: {
   env?: CloudRunEnv;
-  kv?: KVNamespace;
-}): Hono {
+  kv?: StateStore;
+}) {
   return createBaseLabApp<CloudRunEnv>({
     labSlug: 'grc-compliance',
     env: options?.env,
