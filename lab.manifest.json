@@ -6,7 +6,7 @@
   "repo": "c2pig/0trust-lab-grc-compliance",
   "routePath": "/grc-compliance",
   "apiPrefix": "/api/grc-compliance",
-  "standaloneUrl": "https://lab.0trust.dev/grc-compliance",
+  "standaloneUrl": "https://old-lab.0trust.dev/grc-compliance",
   "localDevPort": 5182,
   "archetype": "D",
   "seats": [
